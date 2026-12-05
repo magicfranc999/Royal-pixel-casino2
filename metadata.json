@@ -1,0 +1,6 @@
+{
+  "name": "Royal Pixel Casino",
+  "description": "Casino multijugador 16-bit estilo SNES en tiempo real con pantalla TV Host y controles móviles vía WebRTC y QR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

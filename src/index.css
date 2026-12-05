@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+/* Hard pixel corners everywhere: no rounded UI in a 90s VGA game */
+@theme {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --shadow-sm: 2px 2px 0 0 rgba(0, 0, 0, 0.8);
+  --shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.8);
+  --shadow-md: 4px 4px 0 0 rgba(0, 0, 0, 0.8);
+  --shadow-lg: 6px 6px 0 0 rgba(0, 0, 0, 0.8);
+  --shadow-xl: 8px 8px 0 0 rgba(0, 0, 0, 0.8);
+  --shadow-2xl: 10px 10px 0 0 rgba(0, 0, 0, 0.8);
+}
+
+@layer base {
+  :root {
+    --font-pixel: 'Silkscreen', monospace;
+    --font-sans: 'Pixelify Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-vga: 'VT323', monospace;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #14070b;
+    color: #faf3e0;
+    overscroll-behavior: none;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ===================================================================
+   90s PC / VGA design system
+   Class names are kept (snes-*) so every existing view upgrades at once.
+   Panels use Win95-style 2px bevels + gold inlay + dithered title bars.
+   =================================================================== */
+:root {
+  --vga-gold-hi: #fff2a8;
+  --vga-gold: #e3b341;
+  --vga-gold-lo: #7c5313;
+  --vga-wine: #210c13;
+  --vga-wine-hi: #6b2a3a;
+  --vga-ink: #0c0306;
+}
+
+.font-vga {
+  font-family: var(--font-vga);
+  letter-spacing: 0.02em;
+}
+
+/* Ordered-dither helpers (2x2 Bayer-like) */
+.dither-50 {
+  background-image: repeating-conic-gradient(rgba(0, 0, 0, 0.28) 0% 25%, transparent 0% 50%);
+  background-size: 2px 2px;
+}
+.dither-25 {
+  background-image: repeating-conic-gradient(rgba(0, 0, 0, 0.22) 0% 12.5%, transparent 0% 25%);
+  background-size: 4px 4px;
+}
+
+/* Raised panel: gold outer ring, light/dark bevel, hard drop shadow */
+.snes-frame {
+  position: relative;
+  background-color: #2a1019;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 40%),
+    repeating-conic-gradient(rgba(0, 0, 0, 0.14) 0% 25%, transparent 0% 50%);
+  background-size: 100% 100%, 2px 2px;
+  border: 2px solid var(--vga-ink);
+  box-shadow:
+    inset 2px 2px 0 0 var(--vga-gold-hi),
+    inset -2px -2px 0 0 var(--vga-gold-lo),
+    inset 4px 4px 0 0 var(--vga-wine-hi),
+    inset -4px -4px 0 0 #12060a,
+    4px 4px 0 0 var(--vga-ink);
+}
+
+.snes-frame-emerald {
+  position: relative;
+  background-color: #0b3b24;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 45%),
+    repeating-conic-gradient(rgba(0, 0, 0, 0.18) 0% 25%, transparent 0% 50%);
+  background-size: 100% 100%, 2px 2px;
+  border: 2px solid var(--vga-ink);
+  box-shadow:
+    inset 2px 2px 0 0 var(--vga-gold-hi),
+    inset -2px -2px 0 0 var(--vga-gold-lo),
+    inset 4px 4px 0 0 #1c7a4c,
+    inset -4px -4px 0 0 #052415,
+    4px 4px 0 0 var(--vga-ink);
+}
+
+/* Beveled push-buttons (Win95 / Sierra style) */
+.snes-button-gold,
+.snes-button-velvet,
+.snes-button-emerald {
+  position: relative;
+  border: 2px solid var(--vga-ink);
+  font-family: var(--font-pixel);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+  transition: none;
+  image-rendering: pixelated;
+}
+
+.snes-button-gold {
+  background-color: #e3b341;
+  background-image: linear-gradient(180deg, #ffe27a 0%, #e3b341 45%, #b8861c 100%);
+  color: #2a1204;
+  text-shadow: 1px 1px 0 rgba(255, 244, 190, 0.7);
+  box-shadow:
+    inset 2px 2px 0 0 #fff8c9,
+    inset -2px -2px 0 0 #8a5d0c,
+    3px 3px 0 0 var(--vga-ink);
+}
+.snes-button-velvet {
+  background-color: #7f1233;
+  background-image: linear-gradient(180deg, #b0224a 0%, #7f1233 50%, #4c0519 100%);
+  color: #fff1d6;
+  box-shadow:
+    inset 2px 2px 0 0 #e86a8a,
+    inset -2px -2px 0 0 #2d0310,
+    3px 3px 0 0 var(--vga-ink);
+}
+.snes-button-emerald {
+  background-color: #15803d;
+  background-image: linear-gradient(180deg, #2fb865 0%, #15803d 50%, #064e3b 100%);
+  color: #fff1d6;
+  box-shadow:
+    inset 2px 2px 0 0 #8cf0b0,
+    inset -2px -2px 0 0 #03281c,
+    3px 3px 0 0 var(--vga-ink);
+}
+
+.snes-button-gold:hover,
+.snes-button-velvet:hover,
+.snes-button-emerald:hover {
+  filter: brightness(1.12);
+}
+
+/* Pressed = bevel flips, button sinks into its shadow */
+.snes-button-gold:active {
+  transform: translate(3px, 3px);
+  box-shadow: inset 2px 2px 0 0 #8a5d0c, inset -2px -2px 0 0 #fff8c9, 0 0 0 0 var(--vga-ink);
+}
+.snes-button-velvet:active {
+  transform: translate(3px, 3px);
+  box-shadow: inset 2px 2px 0 0 #2d0310, inset -2px -2px 0 0 #e86a8a, 0 0 0 0 var(--vga-ink);
+}
+.snes-button-emerald:active {
+  transform: translate(3px, 3px);
+  box-shadow: inset 2px 2px 0 0 #03281c, inset -2px -2px 0 0 #8cf0b0, 0 0 0 0 var(--vga-ink);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px dashed var(--vga-gold-hi);
+  outline-offset: 2px;
+}
+
+/* Title bar for windows: dithered gradient like a 90s dialog */
+.vga-titlebar {
+  font-family: var(--font-pixel);
+  color: #fff1d6;
+  background-color: #6b1228;
+  background-image: linear-gradient(90deg, #4c0519 0%, #a8283f 55%, #e3b341 100%);
+  border-bottom: 2px solid var(--vga-ink);
+  box-shadow: inset 0 2px 0 0 rgba(255, 255, 255, 0.28);
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Sunken "inset" field for inputs and number displays */
+.vga-inset {
+  background-color: #0c0306;
+  color: #ffe27a;
+  border: 2px solid #0c0306;
+  box-shadow: inset 2px 2px 0 0 #000, inset -2px -2px 0 0 #6b2a3a;
+  font-family: var(--font-vga);
+}
+
+/* Woven velvet backdrop: lattice diamonds + warm spotlight + vignette */
+.casino-carpet-bg {
+  background-color: #1a0810;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(250, 204, 21, 0.16), transparent 55%),
+    radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.7), transparent 60%),
+    repeating-linear-gradient(45deg, rgba(168, 40, 63, 0.16) 0 2px, transparent 2px 16px),
+    repeating-linear-gradient(-45deg, rgba(168, 40, 63, 0.16) 0 2px, transparent 2px 16px),
+    repeating-conic-gradient(rgba(0, 0, 0, 0.2) 0% 25%, transparent 0% 50%);
+  background-size: 100% 100%, 100% 100%, auto, auto, 2px 2px;
+}
+
+/* CRT scanlines + soft vignette over the whole app (non-interactive) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.38) 100%);
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    background: radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.3) 100%);
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e3b341 #12060a;
+}
+*::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+*::-webkit-scrollbar-track {
+  background: #12060a;
+  border-left: 2px solid #0c0306;
+}
+*::-webkit-scrollbar-thumb {
+  background: #e3b341;
+  border: 2px solid #0c0306;
+  box-shadow: inset 2px 2px 0 #fff2a8, inset -2px -2px 0 #7c5313;
+}
+
+/* Generic bevel for ad-hoc bordered panels so every dialog/tile reads as a 90s widget */
+:is(.border, .border-2, .border-4)[class*='bg-[']:not([class*='snes-']):not([class*='rounded-full']):not([class*='vga-']) {
+  box-shadow:
+    inset 1px 1px 0 0 rgba(255, 244, 214, 0.16),
+    inset -1px -1px 0 0 rgba(0, 0, 0, 0.55),
+    2px 2px 0 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Casino table felt: wood rim + dithered cloth + inner gold inlay */
+.vga-table {
+  position: relative;
+  background-color: #0b5a3a;
+  background-image:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.1), transparent 65%),
+    repeating-conic-gradient(rgba(0, 0, 0, 0.22) 0% 25%, transparent 0% 50%);
+  background-size: 100% 100%, 2px 2px;
+  border: 6px solid #5b2a0e;
+  box-shadow:
+    inset 0 0 0 2px #9a5a2b,
+    inset 0 0 0 4px #0c0306,
+    inset 0 0 0 6px #e3b341,
+    inset 0 0 40px rgba(0, 0, 0, 0.55),
+    0 0 0 2px #0c0306,
+    5px 5px 0 2px #0c0306;
+}
+
+/* Stepped (pixel) corners instead of smooth radii */
+.vga-notch-md {
+  clip-path: polygon(
+    0 12px, 3px 12px, 3px 6px, 6px 6px, 6px 3px, 12px 3px, 12px 0,
+    calc(100% - 12px) 0, calc(100% - 12px) 3px, calc(100% - 6px) 3px, calc(100% - 6px) 6px, calc(100% - 3px) 6px, calc(100% - 3px) 12px, 100% 12px,
+    100% calc(100% - 12px), calc(100% - 3px) calc(100% - 12px), calc(100% - 3px) calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) calc(100% - 3px), calc(100% - 12px) calc(100% - 3px), calc(100% - 12px) 100%,
+    12px 100%, 12px calc(100% - 3px), 6px calc(100% - 3px), 6px calc(100% - 6px), 3px calc(100% - 6px), 3px calc(100% - 12px), 0 calc(100% - 12px)
+  );
+}
+.vga-notch-lg {
+  clip-path: polygon(
+    0 24px, 4px 24px, 4px 16px, 8px 16px, 8px 10px, 12px 10px, 12px 6px, 16px 6px, 16px 4px, 24px 4px, 24px 0,
+    calc(100% - 24px) 0, calc(100% - 24px) 4px, calc(100% - 16px) 4px, calc(100% - 16px) 6px, calc(100% - 12px) 6px, calc(100% - 12px) 10px, calc(100% - 8px) 10px, calc(100% - 8px) 16px, calc(100% - 4px) 16px, calc(100% - 4px) 24px, 100% 24px,
+    100% calc(100% - 56px), calc(100% - 4px) calc(100% - 56px), calc(100% - 4px) calc(100% - 40px), calc(100% - 8px) calc(100% - 40px), calc(100% - 8px) calc(100% - 28px), calc(100% - 14px) calc(100% - 28px), calc(100% - 14px) calc(100% - 18px), calc(100% - 22px) calc(100% - 18px), calc(100% - 22px) calc(100% - 10px), calc(100% - 34px) calc(100% - 10px), calc(100% - 34px) calc(100% - 4px), calc(100% - 52px) calc(100% - 4px), calc(100% - 52px) 100%,
+    52px 100%, 52px calc(100% - 4px), 34px calc(100% - 4px), 34px calc(100% - 10px), 22px calc(100% - 10px), 22px calc(100% - 18px), 14px calc(100% - 18px), 14px calc(100% - 28px), 8px calc(100% - 28px), 8px calc(100% - 40px), 4px calc(100% - 40px), 4px calc(100% - 56px), 0 calc(100% - 56px)
+  );
+}
+.vga-notch-xl {
+  clip-path: polygon(
+    0 56px, 4px 56px, 4px 40px, 8px 40px, 8px 28px, 14px 28px, 14px 18px, 22px 18px, 22px 10px, 34px 10px, 34px 4px, 52px 4px, 52px 0,
+    calc(100% - 52px) 0, calc(100% - 52px) 4px, calc(100% - 34px) 4px, calc(100% - 34px) 10px, calc(100% - 22px) 10px, calc(100% - 22px) 18px, calc(100% - 14px) 18px, calc(100% - 14px) 28px, calc(100% - 8px) 28px, calc(100% - 8px) 40px, calc(100% - 4px) 40px, calc(100% - 4px) 56px, 100% 56px,
+    100% calc(100% - 56px), calc(100% - 4px) calc(100% - 56px), calc(100% - 4px) calc(100% - 40px), calc(100% - 8px) calc(100% - 40px), calc(100% - 8px) calc(100% - 28px), calc(100% - 14px) calc(100% - 28px), calc(100% - 14px) calc(100% - 18px), calc(100% - 22px) calc(100% - 18px), calc(100% - 22px) calc(100% - 10px), calc(100% - 34px) calc(100% - 10px), calc(100% - 34px) calc(100% - 4px), calc(100% - 52px) calc(100% - 4px), calc(100% - 52px) 100%,
+    52px 100%, 52px calc(100% - 4px), 34px calc(100% - 4px), 34px calc(100% - 10px), 22px calc(100% - 10px), 22px calc(100% - 18px), 14px calc(100% - 18px), 14px calc(100% - 28px), 8px calc(100% - 28px), 8px calc(100% - 40px), 4px calc(100% - 40px), 4px calc(100% - 56px), 0 calc(100% - 56px)
+  );
+}
+
+.no-touch-scroll {
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
